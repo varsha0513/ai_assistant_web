@@ -15,7 +15,11 @@ st.set_page_config(page_title="AI Assistant")
 st.title("🤖 AI Assistant - Prompt Engineering Project")
 
 # Task selection
-task = st.selectbox("Choose a Task", ["Answer a Question", "Summarize Text", "Explain a Concept"])
+task = st.selectbox(
+    "Choose a Task",
+    ["Answer a Question", "Summarize Text",
+     "Explain a Concept"]
+)
 
 # Input box
 user_input = st.text_area("Enter your question, text, or concept:")
@@ -28,18 +32,34 @@ if st.button("Generate Response"):
         with st.spinner("Thinking..."):
             # Define prompt based on task
             if task == "Answer a Question":
-                prompt = f"Answer this question briefly and accurately:\n\n{user_input}"
+                prompt = (
+                    "Answer this question briefly "
+                    "and accurately:\n\n"
+                    f"{user_input}"
+                )
             elif task == "Summarize Text":
-                prompt = f"Summarize the following text in simple terms:\n\n{user_input}"
+                prompt = (
+                    "Summarize the following text "
+                    "in simple terms:\n\n"
+                    f"{user_input}"
+                )
             elif task == "Explain a Concept":
-                prompt = f"Explain this concept in easy language:\n\n{user_input}"
+                prompt = (
+                    "Explain this concept in "
+                    "easy language:\n\n"
+                    f"{user_input}"
+                )
 
             try:
                 # Call OpenAI ChatCompletion API
                 response = client.chat.completions.create(
                     model="gpt-3.5-turbo",
                     messages=[
-                        {"role": "system", "content": "You are a helpful AI assistant."},
+                        {
+                            "role": "system",
+                            "content": "You are a "
+                            "helpful AI assistant."
+                        },
                         {"role": "user", "content": prompt}
                     ],
                     temperature=0.7,
